@@ -4,5 +4,11 @@
     "preview": "preview.png",
     "main": "betterEqualizer.js",
     "readme": "README.md",
+    "authors": [
+      {
+        "name": "yravnit",
+        "url": "https://github.com/yravnit"
+      }
+    ],
     "tags": ["equalizer", "audio"]
   }

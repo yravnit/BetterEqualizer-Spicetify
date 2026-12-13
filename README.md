@@ -45,4 +45,6 @@ This project is open-source and available under the [MIT License](https://github
 
 ## Credits
 
+Fork maintained by [yravnit](https://github.com/yravnit). Based on [kryptoxdev/BetterEqualizer](https://github.com/kryptoxdev/BetterEqualizer).
+
 Built with [Spicetify](https://spicetify.app/).
