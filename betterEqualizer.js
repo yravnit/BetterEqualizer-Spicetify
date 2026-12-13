@@ -1,6 +1,6 @@
 (function () {
 	function observeEqualizerSliders() {
-		const observer = new MutationObserver(() => {
+		function addInputBoxes() {
 			const container = document.querySelector(".x-settings-equalizerSection");
 			if (!container) {
 				return;
@@ -13,8 +13,11 @@
 				return;
 			}
 			sliders.forEach(addInputBoxToSlider);
-		});
+		}
+
+		const observer = new MutationObserver(addInputBoxes);
 		observer.observe(document.body, { childList: true, subtree: true });
+		addInputBoxes();
 	}
 
 	function addInputBoxToSlider(slider) {
@@ -32,6 +35,7 @@
 		inputBox.max = slider.max;
 		inputBox.step = slider.step;
 		inputBox.value = parseFloat(slider.value).toFixed(1);
+		inputBox.setAttribute("aria-label", slider.getAttribute("aria-label"));
 
 		Object.assign(inputBox.style, {
 			position: 'absolute',
@@ -70,37 +74,20 @@
 			if (isNaN(newValue)) newValue = parseFloat(slider.value);
 			newValue = Math.max(parseFloat(slider.min), Math.min(parseFloat(slider.max), newValue));
 
-			slider.value = newValue;
 			inputBox.value = newValue.toFixed(1);
-
-			const inputEvent = new Event("input", { bubbles: true });
-			Object.defineProperty(inputEvent, 'target', { writable: true, value: slider });
-			Object.defineProperty(inputEvent.target, 'value', { writable: true, value: newValue });
-			slider.dispatchEvent(inputEvent);
-
-			const changeEvent = new Event("change", { bubbles: true });
-			Object.defineProperty(changeEvent, 'target', { writable: true, value: slider });
-			Object.defineProperty(changeEvent.target, 'value', { writable: true, value: newValue });
-			slider.dispatchEvent(changeEvent);
+			Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(slider, newValue);
+			slider.dispatchEvent(new Event("input", { bubbles: true }));
 		});
 
-		const sliderValueObserver = new MutationObserver((mutationsList) => {
-			for (const mutation of mutationsList) {
-				if (mutation.type === 'attributes' && mutation.attributeName === 'value') {
-					if (parseFloat(inputBox.value).toFixed(1) !== parseFloat(slider.value).toFixed(1)) {
-						inputBox.value = parseFloat(slider.value).toFixed(1);
-					}
-				}
-			}
-		});
-		sliderValueObserver.observe(slider, { attributes: true, attributeFilter: ['value'] });
+		const syncValue = () => {
+			inputBox.value = parseFloat(slider.value).toFixed(1);
+		};
+		slider.addEventListener("input", syncValue);
 
-		inputBox.value = parseFloat(slider.value).toFixed(1);
+		const sliderValueObserver = new MutationObserver(syncValue);
+		sliderValueObserver.observe(slider, { attributes: true, attributeFilter: ["aria-valuetext"] });
+		syncValue();
 	}
 
-	if (typeof Spicetify === "undefined") {
-		setTimeout(waitForSpicetify, 300);
-	} else {
-		observeEqualizerSliders();
-	}
+	observeEqualizerSliders();
 })();
