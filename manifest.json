@@ -1,5 +1,5 @@
   {
-    "name": "BetterEqualizer",
+    "name": "Spice Equalizer",
     "description": "Adds editable values to the equalizer for fine control.",
     "preview": "preview.png",
     "main": "betterEqualizer.js",

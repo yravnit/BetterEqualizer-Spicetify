@@ -1,8 +1,8 @@
-# BetterEqualizer Spicetify Extension
+# Spice Equalizer Spicetify Extension
 ![Equalizer with precise gain values for six frequency bands](preview.png)
 ## Description
 
-BetterEqualizer is an extension that enhances the lackluster built-in equalizer that spotify provides. This extension adds input boxes for each band in the equalizer that allow you to input precise decibel values. You can use this to your advantage by either using your own values or inputting values using the spotify equalizer setting from [AutoEq](https://autoeq.app/)
+Spice Equalizer is an extension that adds precise decibel input boxes to Spotify's built-in equalizer. You can enter your own values or copy values from [AutoEq](https://autoeq.app/).
 
 ## Manual Installation
 
